@@ -1,0 +1,3 @@
+## 2024-05-18 - DevContainer performance bottlenecks
+**Learning:** DevContainer features like `ghcr.io/devcontainers/features/common-utils` and `ghcr.io/devcontainers/features/github-cli` can add multiple minutes to container startup time even if the base image is lightweight. Combining RUN layers in Dockerfile and cleaning up immediately saves significant space, and removing unused devcontainer features improves boot speed significantly.
+**Action:** When optimizing DevContainer environments, inspect `devcontainer.json` for unused "features" blocks, as these perform post-build installations that block container readiness. Also ensure `Dockerfile` layers clean up immediately in the same RUN layer.
