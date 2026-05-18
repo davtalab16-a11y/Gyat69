@@ -1,27 +1,28 @@
 FROM debian:bookworm-slim
 
-COPY install.sh /app/install.sh
-
 WORKDIR /app
 
-# Install dependencies with clear output
+# Install dependencies, download and install xray, then clean up to reduce image size
 RUN echo "📦 Installing system dependencies..." && \
     apt-get update && apt-get install -y --no-install-recommends \
-    bash git curl wget unzip tzdata openssl ca-certificates \
+    wget unzip ca-certificates \
     && echo "✅ Dependencies installed successfully" \
-    && rm -rf /var/lib/apt/lists/*
-
-# Setup and configure xray
-RUN echo "⚙️  Running installation script..." && \
-    chmod +x /app/install.sh && /app/install.sh && \
-    echo "✅ Installation completed successfully"
+    && echo "⚙️  Downloading and installing xray..." \
+    && wget -O /tmp/xray.zip https://github.com/XTLS/Xray-core/releases/download/v26.3.27/Xray-linux-64.zip \
+    && unzip /tmp/xray.zip -d /tmp/xray_ext && chmod +x /tmp/xray_ext/xray \
+    && mv /tmp/xray_ext/xray /usr/local/bin/xray \
+    && echo "🧹 Cleaning up to reduce image size..." \
+    && apt-get purge -y wget unzip \
+    && apt-get autoremove -y \
+    && rm -rf /var/lib/apt/lists/* /tmp/xray.zip /tmp/xray_ext \
+    && echo "✅ Installation completed successfully"
 
 COPY config.json /etc/config.json
 
 # Create startup message with clear banner
 RUN echo '#!/bin/bash' > /app/startup.sh && \
     echo 'echo ""' >> /app/startup.sh && \
-    echo 'echo "╔═══════════════════════════════════════��════════════════════╗"' >> /app/startup.sh && \
+    echo 'echo "╔════════════════════════════════════════════════════════════╗"' >> /app/startup.sh && \
     echo 'echo "║          🚀 G2RAY - XRAY SERVICE INITIALIZED 🚀           ║"' >> /app/startup.sh && \
     echo 'echo "╚════════════════════════════════════════════════════════════╝"' >> /app/startup.sh && \
     echo 'echo ""' >> /app/startup.sh && \
