@@ -1,7 +1,5 @@
 FROM debian:bookworm-slim
 
-COPY install.sh /app/install.sh
-
 WORKDIR /app
 
 # Install dependencies with clear output
@@ -10,6 +8,8 @@ RUN echo "📦 Installing system dependencies..." && \
     bash git curl wget unzip tzdata openssl ca-certificates \
     && echo "✅ Dependencies installed successfully" \
     && rm -rf /var/lib/apt/lists/*
+
+COPY install.sh /app/install.sh
 
 # Setup and configure xray
 RUN echo "⚙️  Running installation script..." && \
