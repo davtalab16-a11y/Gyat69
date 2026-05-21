@@ -1,0 +1,3 @@
+## 2024-05-21 - Repository Architecture Constraint
+**Learning:** This repository (G2Ray) consists entirely of static configuration scripts for a DevContainer (Dockerfile, bash scripts, JSON configs). There is no active application source code to optimize. Optimizing the DevContainer build tools (like removing `git` or `curl` from the Dockerfile) is out of scope for application performance.
+**Action:** When encountering similar static-only or purely infrastructure-as-code repositories, recognize immediately that application-level performance optimizations are not applicable. Do not attempt to force micro-optimizations into build scripts if they are explicitly out of scope. Stop the optimization process and refrain from creating a PR.
