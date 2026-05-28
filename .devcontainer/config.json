@@ -16,13 +16,23 @@
         "xhttpSettings": {
           "mode": "packet-up",
           "path": "/"
+        },
+        "sockopt": {
+          "tcpFastOpen": true,
+          "tcpcongestion": "bbr"
         }
       }
     }
   ],
   "outbounds": [
     {
-      "protocol": "freedom"
+      "protocol": "freedom",
+      "streamSettings": {
+        "sockopt": {
+          "tcpFastOpen": true,
+          "tcpcongestion": "bbr"
+        }
+      }
     }
   ]
 }
