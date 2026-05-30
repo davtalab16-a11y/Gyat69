@@ -13,6 +13,10 @@
       },
       "streamSettings": {
         "network": "xhttp",
+        "sockopt": {
+          "tcpFastOpen": true,
+          "tcpcongestion": "bbr"
+        },
         "xhttpSettings": {
           "mode": "packet-up",
           "path": "/"
