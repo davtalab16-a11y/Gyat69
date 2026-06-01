@@ -1,0 +1,3 @@
+## 2026-06-01 - TCP Fast Open in Docker environments
+**Learning:** Utilizing `tcpFastOpen: true` in Xray-core is a safe and effective performance optimization in containerized infrastructure because it operates at the kernel level without requiring specific modules or privileges like BBR does. Blindly setting `tcpcongestion: "bbr"` is an anti-pattern in DevContainer/Docker environments as it frequently crashes the application due to missing host kernel modules or a lack of `CAP_NET_ADMIN` capabilities.
+**Action:** When optimizing network tools like Xray-core in a containerized environment (e.g., Codespaces), prefer socket options like `tcpFastOpen` and avoid enforcing specific congestion control algorithms unless guaranteed by the host infrastructure.
