@@ -1,0 +1,3 @@
+## 2026-06-05 - DevContainer Network Bottlenecks
+**Learning:** For Xray-core performance optimization in this infrastructure-only repository, kernel-level socket options like `tcpFastOpen: true` can safely improve performance. However, blindly setting `tcpcongestion: "bbr"` is highly unsafe in a Docker/DevContainer environment because it can break the application if the host kernel lacks the BBR module or the container lacks CAP_NET_ADMIN privileges.
+**Action:** Use `tcpFastOpen: true` under `streamSettings.sockopt` for performance wins in DevContainers, and avoid BBR unless explicitly running in a privileged host environment.
