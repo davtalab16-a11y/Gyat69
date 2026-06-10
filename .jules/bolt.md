@@ -1,0 +1,3 @@
+## 2026-06-10 - Xray-core DevContainer Socket Optimization
+**Learning:** In a Docker/DevContainer environment, using `tcpcongestion: "bbr"` is unsafe and can break the proxy if the host kernel lacks the BBR module or the container lacks CAP_NET_ADMIN privileges. Instead, `tcpFastOpen: true` is a safe kernel-level socket optimization. Also, `.devcontainer/config.json` requires strict JSON; inline comments break the parser.
+**Action:** Apply `tcpFastOpen: true` in `streamSettings.sockopt` for proxy performance, avoid `bbr` in DevContainers, and document optimizations in PR descriptions instead of the JSON file.
