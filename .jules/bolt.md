@@ -1,0 +1,3 @@
+## 2026-06-11 - Xray-core Performance in Constrained Environments
+**Learning:** In DevContainer/Docker environments without CAP_NET_ADMIN privileges, enabling BBR for TCP congestion control is unsafe and can break the proxy. However, `tcpFastOpen: true` is a safe, effective kernel-level optimization that improves latency without requiring elevated container privileges. Additionally, Xray-core configurations must remain strict JSON; inline comments will break the parser.
+**Action:** When optimizing infrastructure-only proxy setups in constrained environments, stick to safe user-space/socket options like `tcpFastOpen` and document optimizations in PR descriptions instead of inline JSON comments.
