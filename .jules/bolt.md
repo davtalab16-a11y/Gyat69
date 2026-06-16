@@ -1,0 +1,4 @@
+
+## 2024-05-23 - Kernel-Level Socket Options in Xray-core
+**Learning:** In infrastructure-only repositories like G2Ray using Xray-core in DevContainers, application-level optimizations are impossible. Instead, performance can be improved by enabling kernel-level socket options like `tcpFastOpen: true`. However, blindly setting `tcpcongestion: "bbr"` is unsafe and can break the app if the host lacks the BBR module or the container lacks CAP_NET_ADMIN. Also, `.devcontainer/config.json` requires strict JSON, so optimization comments must be left in the PR description, not inline.
+**Action:** Always verify strict JSON requirements for config files. For DevContainer/Docker deployments, use `tcpFastOpen` but avoid requiring specific congestion control algorithms unless CAP_NET_ADMIN privileges are explicitly granted.
