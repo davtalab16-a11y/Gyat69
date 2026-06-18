@@ -1,0 +1,3 @@
+## 2026-06-18 - Xray-core Optimization in Docker/DevContainer
+**Learning:** Xray-core configuration files (`.devcontainer/config.json`) require strict JSON without inline comments, as they will break the parser. Additionally, `tcpcongestion: "bbr"` should not be used in Docker/DevContainer environments as it is highly unsafe and can break the application due to missing CAP_NET_ADMIN privileges or host kernel BBR modules. Optimization should instead focus on `tcpFastOpen: true` under `streamSettings.sockopt`.
+**Action:** Use `tcpFastOpen: true` instead of `bbr` for Xray-core socket optimization in DevContainers. Never add inline comments to Xray-core JSON configs. Place optimization explanations in PR descriptions instead.

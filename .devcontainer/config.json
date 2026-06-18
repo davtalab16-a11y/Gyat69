@@ -16,6 +16,9 @@
         "xhttpSettings": {
           "mode": "packet-up",
           "path": "/"
+        },
+        "sockopt": {
+          "tcpFastOpen": true
         }
       }
     }
