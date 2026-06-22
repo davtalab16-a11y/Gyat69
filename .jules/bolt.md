@@ -1,0 +1,3 @@
+## 2024-05-18 - Xray-core TCP Fast Open Optimization
+**Learning:** In infrastructure-only repositories running Xray-core, application-level performance optimizations aren't applicable. Instead, kernel-level socket options like `tcpFastOpen: true` provide significant performance gains. However, `tcpcongestion: "bbr"` is unsafe in Docker/DevContainer environments as it requires CAP_NET_ADMIN privileges and host kernel support. Also, Xray config files use strict JSON and break if comments are added.
+**Action:** Always apply `tcpFastOpen` to `streamSettings.sockopt` for proxy configurations but avoid BBR in containers. Document configuration optimizations in PR descriptions instead of inline comments to prevent parser failures.
