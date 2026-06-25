@@ -1,0 +1,3 @@
+## 2024-10-25 - Kernel-Level Socket Optimization in Strict JSON
+**Learning:** This repository uses a strict JSON `.devcontainer/config.json` that acts as production configuration for Xray-core in GitHub Codespaces. Standard JSON comments (`//` or `/*`) break the parser. Additionally, `tcpcongestion: "bbr"` is unsafe in Docker/DevContainer environments without the host kernel module or CAP_NET_ADMIN privileges.
+**Action:** Implemented `tcpFastOpen: true` for socket-level performance improvement but placed the required explanatory comments exclusively in the PR description, and strictly avoided `bbr` congestion control to prevent breaking the container runtime.
