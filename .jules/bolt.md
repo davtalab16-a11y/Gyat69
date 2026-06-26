@@ -1,0 +1,3 @@
+## 2024-06-26 - Xray-core Docker Performance Optimization Constraints
+**Learning:** In Docker/DevContainer environments like Codespaces, enabling BBR (`tcpcongestion: "bbr"`) blindly is dangerous and can break the application due to missing CAP_NET_ADMIN or kernel modules. However, `tcpFastOpen: true` is a safe kernel-level socket optimization. Additionally, strict JSON configs cannot contain inline comments without breaking parsing.
+**Action:** Use safe socket options like `tcpFastOpen` in Docker/DevContainer proxy configs, avoid `tcpcongestion: "bbr"`, and always put explanatory comments in PR descriptions instead of strict JSON configuration files.
