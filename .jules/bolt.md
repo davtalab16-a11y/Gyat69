@@ -1,0 +1,3 @@
+## 2024-05-18 - Xray-core TCP Fast Open
+**Learning:** In Xray-core for this infrastructure repository, applying `tcpFastOpen: true` via `streamSettings.sockopt` utilizes kernel-level socket options to reduce latency, while `tcpcongestion: "bbr"` is unsafe in a container without specific privileges.
+**Action:** Always check socket-level performance configurations for network daemons, but avoid kernel congestion control settings in DevContainers unless explicitly verifying host kernel support and container capabilities.
