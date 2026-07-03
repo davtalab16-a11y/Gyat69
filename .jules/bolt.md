@@ -1,0 +1,3 @@
+## 2026-07-03 - Strict JSON in Xray-core config and Safe TCP Optimizations
+**Learning:** The `.devcontainer/config.json` used by Xray-core strictly enforces JSON syntax. Adding inline comments (`//` or `/*`) to document optimizations will cause configuration parsing to fail. Additionally, kernel-level optimizations like `tcpcongestion: "bbr"` are unsafe in Docker/DevContainer environments without CAP_NET_ADMIN privileges and the host kernel's BBR module, potentially breaking the application.
+**Action:** Always document optimizations in the PR description instead of the configuration file when dealing with strict JSON. Stick to safe socket options like `tcpFastOpen: true` for containerized Xray-core deployments unless privilege availability is explicitly confirmed.
