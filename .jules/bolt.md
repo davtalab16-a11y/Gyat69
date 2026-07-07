@@ -1,0 +1,3 @@
+## 2024-05-24 - Xray-core Performance in GitHub Codespaces
+**Learning:** For Xray-core in GitHub Codespaces infrastructure, `tcpFastOpen: true` is a safe kernel-level socket optimization, but `tcpcongestion: "bbr"` will fail without CAP_NET_ADMIN privileges or host kernel support. Also, `.devcontainer/config.json` uses a strict JSON parser that breaks if inline comments are added.
+**Action:** Apply `tcpFastOpen: true` under `streamSettings.sockopt` to improve performance without risking application crash, and keep all explanatory comments in the PR description instead of the configuration file.
