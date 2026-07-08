@@ -1,0 +1,3 @@
+## 2024-05-24 - Strict JSON Config and Safe Socket Options
+**Learning:** Xray-core configurations here use a strict JSON parser that fails if inline comments are present. Additionally, setting TCP congestion control to BBR is unsafe in Docker/DevContainers due to missing capabilities, but `tcpFastOpen: true` is safe and effective.
+**Action:** Apply `tcpFastOpen` under `streamSettings.sockopt` for safe kernel-level socket optimization, and avoid BBR. Document optimizations strictly in PR descriptions instead of config files.
